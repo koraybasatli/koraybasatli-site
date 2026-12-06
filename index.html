@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koray Basatlı | Lojistik Operasyon & Dijital Süreç Otomasyonu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-surface: #121215;
+      --bg-surface-hover: #18181c;
+      --border-subtle: #27272a;
+      --border-strong: #3f3f46;
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-red: #dc2626;
+      --accent-green: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span { color: var(--accent-red); }
+
+    nav { display: flex; align-items: center; gap: 24px; }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover, nav a.active { color: var(--text-primary); }
+
+    .nav-app-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .nav-app-link:hover {
+      border-color: var(--accent-red);
+      background-color: var(--bg-surface-hover);
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-green);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary { background-color: var(--text-primary); color: var(--bg-main); }
+    .btn-primary:hover { background-color: #e4e4e7; }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-surface-hover);
+    }
+
+    .section { padding: 56px 0; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+    }
+
+    .section-title { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
+    .section-subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
+
+    .view-all {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 2px;
+    }
+
+    .view-all:hover { color: var(--text-primary); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-surface-hover);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background-color: #1f1f23;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tag-live {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.25);
+      background-color: rgba(22, 163, 74, 0.1);
+    }
+
+    .tag-idea {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.25);
+      background-color: rgba(220, 38, 38, 0.1);
+    }
+
+    .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; color: var(--text-primary); }
+    .card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px; }
+
+    .card-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tech-stack {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .card-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .card-link:hover { color: var(--accent-red); }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">koraybasatli<span>.com</span></a>
+      <nav>
+        <a href="index.html" class="active">Ana Sayfa</a>
+        <a href="projeler.html">Projeler & Fikirler</a>
+        <a href="https://app.koraybasatli.com" target="_blank" rel="noopener noreferrer" class="nav-app-link">KorayApp ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>Filo Operasyonel Verimlilik & Otomasyon Geliştirme</span>
+      </div>
+      <h1>Operasyonel veriyi sade araçlara ve otomasyona dönüştürüyorum.</h1>
+      <p>
+        Lojistik filo yönetimi, ERP süreç mimarisi ve günlük yaşamı hızlandıran kişisel yazılım araçları üzerine çalışıyorum. 
+        Geliştirdiğim aktif uygulamaları, saha içi otomasyon kurgularını ve üzerinde çalıştığım yeni fikirleri aşağıda inceleyebilirsiniz.
+      </p>
+      <div class="btn-group">
+        <a href="projeler.html" class="btn btn-primary">Tüm Projeleri ve Fikirleri İncele →</a>
+        <a href="https://app.koraybasatli.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">KorayApp v2'ye Git ↗</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Öne Çıkan Projeler & Fikirler</h2>
+          <p class="section-subtitle">Aktif kullanılan araçlar ve geliştirme aşamasındaki konseptler</p>
+        </div>
+        <a href="projeler.html" class="view-all">Detaylı Liste</a>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-live">AKTİF GELİŞTİRME</span>
+              <span class="tag">PWA / FULL-STACK</span>
+            </div>
+            <h3>KorayApp v2</h3>
+            <p>
+              Yakıt giderleri, araç bakım/muayene takvimi, vardiya saatleri ve çoklu cihaz not senkronizasyonunu tek merkezde toplayan kişisel kontrol paneli.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech-stack">React • Supabase • Gemini</span>
+            <a href="https://app.koraybasatli.com" target="_blank" rel="noopener noreferrer" class="card-link">Aç ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-live">KURUMSAL / ÖDÜLLÜ</span>
+              <span class="tag">ERP & OPERASYON</span>
+            </div>
+            <h3>Siber ERP Kodlu Statü & İş Emri</h3>
+            <p>
+              İthalat/ihracat operasyonlarında kodlu statü mimarisi ve mobil iş emri kurgusuyla saha takibini hızlandıran süreç dönüşüm projesi.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech-stack">Soft ERP • NCTS • Power Query</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-idea">FİKİR & PROTOTİP</span>
+              <span class="tag">AI / OCR</span>
+            </div>
+            <h3>El Yazısı Liman Plaka OCR</h3>
+            <p>
+              Saha personelinin el yazısıyla tuttuğu günlük araç ve plaka listelerini şehir kodu ayrımıyla otomatik Excel tablosuna dönüştüren tarayıcı aracı.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="tech-stack">HTML5 • Gemini Vision API</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Koray Basatlı</span>
+      <span>Mat Siyah Arayüz • Sabit Tema</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,357 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeler ve Fikirler | Koray Basatlı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-surface: #121215;
+      --bg-surface-hover: #18181c;
+      --border-subtle: #27272a;
+      --border-strong: #3f3f46;
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-red: #dc2626;
+      --accent-green: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--accent-red); }
+
+    nav { display: flex; gap: 24px; }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover, nav a.active { color: var(--text-primary); }
+
+    .page-header {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .page-header p { color: var(--text-secondary); max-width: 680px; font-size: 1rem; }
+
+    .category-section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .category-section:last-of-type { border-bottom: none; }
+
+    .category-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .project-list { display: flex; flex-direction: column; gap: 20px; }
+
+    .project-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 26px;
+      transition: border-color 0.15s ease;
+    }
+
+    .project-item:hover { border-color: var(--border-strong); }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .project-title { font-size: 1.2rem; font-weight: 600; color: var(--text-primary); }
+
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background-color: #1f1f23;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .badge-active {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.25);
+      background-color: rgba(22, 163, 74, 0.1);
+    }
+
+    .badge-concept {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.25);
+      background-color: rgba(220, 38, 38, 0.1);
+    }
+
+    .project-desc { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 16px; }
+
+    .project-details {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 20px;
+      margin-bottom: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .project-details li {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .project-details li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--accent-red);
+    }
+
+    .stack-bar { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">koraybasatli<span>.com</span></a>
+      <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="projeler.html" class="active">Projeler & Fikirler</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <h1>Projeler & Fikirler</h1>
+      <p>
+        Geliştirdiğim yazılım araçları, kurumsal lojistik süreç otomasyonları, donanım arayüz özelleştirmeleri ve yol haritasındaki teknik fikirlerin kapsamlı dökümü.
+      </p>
+    </section>
+
+    <section class="category-section">
+      <span class="category-label">01 // Tamamlanan ve Aktif Kullanılan Projeler</span>
+      <div class="project-list">
+        <article class="project-item">
+          <div class="project-header">
+            <h2 class="project-title">KorayApp v2 — Kişisel Yaşam ve Araç Yönetim Paneli</h2>
+            <div class="badges">
+              <span class="badge badge-active">AKTİF / V2</span>
+              <span class="badge">FULL-STACK PWA</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            Günlük operasyonel takibi tek bir mat siyah arayüzde birleştiren kişisel web ve mobil (APK/PWA) uygulaması. Garaj giderlerinden not senkronizasyonuna kadar tüm kişisel verileri merkezi veritabanında yönetir.
+          </p>
+          <ul class="project-details">
+            <li><strong>Garaj Modülü:</strong> Toplam yakıt (TL/Litre), periyodik bakım kilometresi, TÜVTÜRK muayene, trafik sigortası ve MTV geri sayımları.</li>
+            <li><strong>Çapraz Cihaz Not & Görev Senkronizasyonu:</strong> Kısıtlı iş bilgisayarı, iPhone, iPad ve Android cihazlar arasında döngü korumalı çift yönlü not ve alt görev eşitleme.</li>
+            <li><strong>Kişiselleştirilmiş Tema Mimarisi:</strong> Siyah, gri, kırmızı ve yeşil renk paletlerine indirgenmiş yüksek kontrastlı arayüz.</li>
+            <li><strong>Yapay Zeka Fiş & Harcama Analizi:</strong> Gemini API destekli veri ayrıştırma ve hızlı kayıt akışı.</li>
+          </ul>
+          <div class="stack-bar">Teknolojiler: React • TypeScript • Vite • Tailwind CSS • Express • Supabase • Gemini API</div>
+        </article>
+
+        <article class="project-item">
+          <div class="project-header">
+            <h2 class="project-title">Siber ERP Dönüşüm Projesi — Kodlu Statü & Mobil İş Emri</h2>
+            <div class="badges">
+              <span class="badge badge-active">ÖDÜLLÜ PROJE</span>
+              <span class="badge">LOJİSTİK & ERP</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            Uluslararası kara yolu lojistiğinde ithalat ve ihracat operasyonlarının anlık izlenebilirliğini artırmak amacıyla tasarlanan süreç ve veri mimarisi çalışması.
+          </p>
+          <ul class="project-details">
+            <li><strong>Kodlu Statü Mimarisi:</strong> Operasyonel adımların standartlaştırılması ve raporlama hatalarının minimize edilmesi.</li>
+            <li><strong>Mobil İş Emri Kurgusu:</strong> Saha operasyonları ile merkez ofis arasındaki bilgi akışının dijitalleştirilmesi.</li>
+            <li><strong>Başarı:</strong> Süreç iyileştirme kategorisinde Bronz Ödül ve Ayın En İyi Önerisi komite değerlendirmesi.</li>
+          </ul>
+          <div class="stack-bar">Araçlar: Soft ERP • NCTS Veri Sorguları • Microsoft Visio • Excel LET & Power Query • VBA</div>
+        </article>
+
+        <article class="project-item">
+          <div class="project-header">
+            <h2 class="project-title">iOS Kestirmeler (Shortcuts) Günlük Otomasyon Paketi</h2>
+            <div class="badges">
+              <span class="badge badge-active">AKTİF KULLANIM</span>
+              <span class="badge">iOS OTOMASYON</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            iPhone üzerinde manuel veri girişini ortadan kaldırmak için kurgulanan, OCR tabanlı fiş okuma, mesai takibi ve sabah rota brifingi otomasyonları.
+          </p>
+          <ul class="project-details">
+            <li><strong>Yakıt ve Market Fişi OCR:</strong> Fotoğrafı çekilen fişlerden tutar, litre ve tarih bilgisini ayıklayıp doğrudan veritabanına işleme.</li>
+            <li><strong>Vardiya & Mesai Kaydı:</strong> Ofis (08:45–18:15) ve evden çalışma (08:30–18:30) günlerinin otomatik giriş-çıkış loglaması.</li>
+            <li><strong>Sabah Brifingi & Medya Araçları:</strong> Hava durumu, trafik yoğunluğu özeti ve a-Shell mini entegrasyonu.</li>
+          </ul>
+          <div class="stack-bar">Teknolojiler: Apple Shortcuts • OCR • REST API • a-Shell mini</div>
+        </article>
+
+        <article class="project-item">
+          <div class="project-header">
+            <h2 class="project-title">Masaüstü Vardiya ve Kalan Mesai Kontrol Paneli</h2>
+            <div class="badges">
+              <span class="badge badge-active">TAMAMLANDI</span>
+              <span class="badge">OFFLINE WEB / ANDROID</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            Eski nesil bir Android tabletin (Lenovo Tab 7 Essential) sürekli açık masaüstü saatine dönüştürülmesi amacıyla geliştirilen, internet bağlantısı gerektirmeyen hafif arayüz.
+          </p>
+          <ul class="project-details">
+            <li><strong>Dinamik Mesai Hesabı:</strong> Ofis ve uzaktan çalışma saatlerine göre kalan süreyi ve vardiya durumunu anlık gösterim.</li>
+            <li><strong>Düşük Donanım Optimizasyonu:</strong> Android 7.0 ve düşük RAM kapasitesinde tam ekran ve kesintisiz çalışacak saf HTML/CSS/JS yapısı.</li>
+          </ul>
+          <div class="stack-bar">Teknolojiler: Saf HTML5 • CSS3 • Vanilla JavaScript</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="category-section">
+      <span class="category-label">02 // Fikirler, Prototipler ve Yol Haritası</span>
+      <div class="project-list">
+        <article class="project-item">
+          <div class="project-header">
+            <h2 class="project-title">El Yazısı Liman Araç Listesi OCR ve Excel Dönüştürücü</h2>
+            <div class="badges">
+              <span class="badge badge-concept">PROTOTİP</span>
+              <span class="badge">YAPAY ZEKA / LOJİSTİK</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            Liman sahalarında farklı personeller tarafından el yazısıyla tutulan araç ve plaka listelerinin fotoğraf üzerinden okunarak veri kalitesi ekibi için temiz Excel tablolarına dönüştürülmesi fikri.
+          </p>
+          <ul class="project-details">
+            <li><strong>Format Esnekliği:</strong> Şehir kodu içeren veya içermeyen plaka varyasyonlarının otomatik tanınması ve standartlaştırılması.</li>
+            <li><strong>Tek Dosya Kurulumu:</strong> Kurumsal ağ kısıtlamalarına takılmadan tarayıcı üzerinden doğrudan çalışabilen tek sayfalık HTML arayüzü.</li>
+          </ul>
+          <div class="stack-bar">Planlanan Yapı: Gemini Vision API • Tek Dosya HTML/JS • SheetJS (Excel Çıktısı)</div>
+        </article>
+
+        <article class="project-item">
+          <div class="project-header">
+            <h2 class="project-title">Opel Astra J K2401P Dikey Multimedya Özel Arayüz ve OBD-II Fazı</h2>
+            <div class="badges">
+              <span class="badge badge-concept">FİKİR / FAZ 2</span>
+              <span class="badge">ARAÇ İÇİ SİSTEMLER</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            2013 Opel Astra J aracın iç aydınlatma tonlarıyla uyumlu mat siyah ve kırmızı temalı özel dikey (768x1024) Android multimedya arayüzü ve ilerleyen fazda OBD-II telemetri entegrasyonu.
+          </p>
+          <ul class="project-details">
+            <li><strong>CANbus ve Donanım Uyumu:</strong> Raise GM-RZ-01-0011-N1 modülü üzerinden araç verilerinin, hız ve sıcaklık bilgilerinin okunması.</li>
+            <li><strong>Karanlık Kokpit Tasarımı:</strong> Gece sürüşlerinde göz yormayan saf mat siyah zemin ve Astra J kırmızısı vurgu renkleri.</li>
+          </ul>
+          <div class="stack-bar">Hedef Platform: Android Head Unit (K2401P) • FCC Launcher • OBD-II Bluetooth</div>
+        </article>
+
+        <article class="project-item">
+          <div class="project-header">
+            <h2 class="project-title">KorayApp — Google Play Store Bağımsız Sürümü</h2>
+            <div class="badges">
+              <span class="badge badge-concept">PLANLANIYOR</span>
+              <span class="badge">MOBİL UYGULAMA</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            Kişisel kullanım için geliştirilen KorayApp v2 mimarisinin, genel kullanıcı kitlesine hitap edecek şekilde sıfırdan paketlenerek Google Play Store'da yayınlanması planı.
+          </p>
+          <ul class="project-details">
+            <li><strong>Çoklu Kullanıcı Mimarisi:</strong> Supabase kimlik doğrulama ve izole kullanıcı veri alanları.</li>
+            <li><strong>Modüler Yapı:</strong> Araç bakım takibi, yakıt tüketim analizi ve sade not yönetimi modüllerinin mağaza standartlarına uyarlanması.</li>
+          </ul>
+          <div class="stack-bar">Hedef Yapı: React • Capacitor / Android Studio • Supabase Auth</div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Koray Basatlı</span>
+      <span><a href="index.html" style="color: var(--text-secondary); text-decoration: none;">← Ana Sayfaya Dön</a></span>
+    </footer>
+  </main>
+</body>
+</html>
