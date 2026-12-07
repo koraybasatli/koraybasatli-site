@@ -187,30 +187,37 @@
       flex-wrap: wrap;
       gap: 16px;
     }
-  /* MOBİL NAVİGASYON DÜZELTMESİ */
-nav {
-  flex-wrap: wrap !important;
-  gap: 12px !important;
-  padding: 14px 16px !important;
-}
-nav a {
-  white-space: nowrap !important;
-}
-.nav-links {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 12px !important;
-  width: 100%;
-  justify-content: flex-start;
-  border-top: 1px solid #27272a;
-  padding-top: 10px;
-}
-@media (min-width: 640px) {
-  .nav-links {
-    width: auto;
-    border-top: none;
-    padding-top: 0;
+  /* MOBİL ÜST MENÜ KESİN ÇÖZÜM */
+@media (max-width: 768px) {
+  header {
+    position: sticky !important;
+    top: 0 !important;
+  }
+  .nav-inner {
+    height: auto !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 12px 0 !important;
+    gap: 10px !important;
+  }
+  header nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 8px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid #27272a !important;
+  }
+  header nav a {
+    font-size: 0.82rem !important;
+    white-space: nowrap !important;
+  }
+  .nav-app-link {
+    padding: 5px 10px !important;
+    font-size: 0.78rem !important;
   }
 }
 </style>
@@ -381,4 +388,5 @@ nav a {
   </main>
 </body>
 </html>
+
 
