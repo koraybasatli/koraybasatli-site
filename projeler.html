@@ -187,37 +187,64 @@
       flex-wrap: wrap;
       gap: 16px;
     }
-  /* MOBİL ÜST MENÜ KESİN ÇÖZÜM */
+  /* MOBİL İKONLU ALT NAVİGASYON BARI (REFERANS MANTIK) */
+.mobile-bottom-nav {
+  display: none;
+}
+
 @media (max-width: 768px) {
-  header {
-    position: sticky !important;
-    top: 0 !important;
+  body {
+    padding-bottom: 72px !important;
   }
   .nav-inner {
-    height: auto !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    padding: 12px 0 !important;
-    gap: 10px !important;
+    height: 52px !important;
+    justify-content: center !important;
+    flex-direction: row !important;
+    padding: 0 !important;
   }
   header nav {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-    gap: 8px !important;
-    padding-top: 8px !important;
-    border-top: 1px solid #27272a !important;
+    display: none !important;
   }
-  header nav a {
-    font-size: 0.82rem !important;
-    white-space: nowrap !important;
+  .mobile-bottom-nav {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: rgba(9, 9, 11, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid #27272a;
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
   }
-  .nav-app-link {
-    padding: 5px 10px !important;
-    font-size: 0.78rem !important;
+  .mobile-bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-decoration: none;
+    color: #71717a;
+    font-size: 11px;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+  .mobile-bottom-nav a svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+  }
+  .mobile-bottom-nav a.active {
+    color: #f4f4f5;
+  }
+  .mobile-bottom-nav a.active svg {
+    stroke: #dc2626;
+  }
+  .mobile-bottom-nav a.app-btn {
+    color: #a1a1aa;
   }
 }
 </style>
@@ -386,7 +413,22 @@
       <span><a href="index.html" style="color: var(--text-secondary); text-decoration: none;">← Ana Sayfaya Dön</a></span>
     </footer>
   </main>
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" >
+      <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span>Ana Sayfa</span>
+    </a>
+    <a href="projeler.html" class="active">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Projeler & Fikirler</span>
+    </a>
+    <a href="https://app.koraybasatli.com" target="_blank" rel="noopener noreferrer" class="app-btn">
+      <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+      <span>KorayApp</span>
+    </a>
+  </nav>
 </body>
 </html>
+
 
 
