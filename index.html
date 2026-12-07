@@ -327,6 +327,20 @@
     color: #a1a1aa;
   }
 }
+/* ASCII / DOT-MATRIX ARKA PLAN DESENİ */
+#ascii-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-repeat: repeat;
+  background-size: 320px 320px;
+}
+header, main, footer, section {
+  position: relative;
+  z-index: 1;
+}
 </style>
 </head>
 <body>
@@ -438,8 +452,37 @@
       <span>KorayApp</span>
     </a>
   </nav>
+<div id="ascii-bg"></div>
+<script>
+(function() {
+  var cols = 40, rows = 40, cell = 8;
+  var chars = [' ', '.', '·', ':', '+', '*', '#'];
+  var svgParts = ['<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">'];
+  for (var y = 0; y < rows; y++) {
+    for (var x = 0; x < cols; x++) {
+      var wave = Math.sin(x * 0.22) * Math.cos(y * 0.22) + Math.sin((x + y) * 0.14);
+      var idx = Math.floor(((wave + 2) / 4) * chars.length);
+      idx = Math.max(0, Math.min(chars.length - 1, idx));
+      var ch = chars[idx];
+      if (ch !== ' ') {
+        var op = (0.25 + (idx / chars.length) * 0.75).toFixed(2);
+        svgParts.push(
+          '<text x="' + (x * cell + 2) + '" y="' + (y * cell + 6) + '" ' +
+          'fill="#e4e4e7" fill-opacity="' + op + '" ' +
+          'font-family="monospace" font-size="7">' + ch + '</text>'
+        );
+      }
+    }
+  }
+  svgParts.push('</svg>');
+  var encoded = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgParts.join(''));
+  var el = document.getElementById('ascii-bg');
+  if (el) el.style.backgroundImage = 'url("' + encoded + '")';
+})();
+</script>
 </body>
 </html>
+
 
 
 
