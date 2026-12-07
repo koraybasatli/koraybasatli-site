@@ -247,15 +247,17 @@
     color: #a1a1aa;
   }
 }
-/* ASCII / DOT-MATRIX ARKA PLAN DESENİ */
-#ascii-bg {
+/* ORGANİK TEK PARÇA ASCII MATRİS ARKA PLAN */
+#ascii-canvas {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.22;
-  background-repeat: repeat;
-  background-size: 320px 320px;
+  opacity: 0.32;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
 }
 header, main, footer, section {
   position: relative;
@@ -441,36 +443,59 @@ header, main, footer, section {
       <span>KorayApp</span>
     </a>
   </nav>
-<div id="ascii-bg"></div>
+
+<canvas id="ascii-canvas"></canvas>
 <script>
 (function() {
-  var cols = 40, rows = 40, cell = 8;
+  var canvas = document.getElementById('ascii-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
   var chars = [' ', '.', '·', ':', '+', '*', '#'];
-  var svgParts = ['<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">'];
-  for (var y = 0; y < rows; y++) {
-    for (var x = 0; x < cols; x++) {
-      var wave = Math.sin(x * 0.22) * Math.cos(y * 0.22) + Math.sin((x + y) * 0.14);
-      var idx = Math.floor(((wave + 2) / 4) * chars.length);
-      idx = Math.max(0, Math.min(chars.length - 1, idx));
-      var ch = chars[idx];
-      if (ch !== ' ') {
-        var op = (0.25 + (idx / chars.length) * 0.75).toFixed(2);
-        svgParts.push(
-          '<text x="' + (x * cell + 2) + '" y="' + (y * cell + 6) + '" ' +
-          'fill="#e4e4e7" fill-opacity="' + op + '" ' +
-          'font-family="monospace" font-size="7">' + ch + '</text>'
-        );
+
+  function draw() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var step = 11;
+    var cols = Math.ceil(w / step);
+    var rows = Math.ceil(h / step);
+    ctx.font = '9px "JetBrains Mono", monospace';
+    ctx.textBaseline = 'top';
+
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        var n1 = Math.sin(x * 0.085) * Math.cos(y * 0.085);
+        var n2 = Math.sin((x - y) * 0.055) * 0.6;
+        var n3 = Math.cos((x * 0.04) + (y * 0.07)) * 0.4;
+        var val = (n1 + n2 + n3 + 2) / 4;
+        var idx = Math.floor(val * chars.length);
+        idx = Math.max(0, Math.min(chars.length - 1, idx));
+        var ch = chars[idx];
+        if (ch !== ' ') {
+          var alpha = 0.15 + (idx / chars.length) * 0.65;
+          ctx.fillStyle = 'rgba(228, 228, 231, ' + alpha.toFixed(2) + ')';
+          ctx.fillText(ch, x * step, y * step);
+        }
       }
     }
   }
-  svgParts.push('</svg>');
-  var encoded = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgParts.join(''));
-  var el = document.getElementById('ascii-bg');
-  if (el) el.style.backgroundImage = 'url("' + encoded + '")';
+
+  draw();
+  var resizeTimer;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(draw, 150);
+  });
 })();
 </script>
 </body>
 </html>
+
 
 
 
